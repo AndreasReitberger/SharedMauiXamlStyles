@@ -1,55 +1,104 @@
 ﻿using Syncfusion.Maui.Inputs;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using SelectionChangedEventArgs = Syncfusion.Maui.Inputs.SelectionChangedEventArgs;
 
 namespace AndreasReitberger.Shared.Syncfusion.Controls
 {
     public class MultiSelectComboBox : SfComboBox
     {
-        public MultiSelectComboBox()
-        {
-            SelectionChanged += ComboBoxItemSelect_SelectionChanged;
-        }
+        #region Fields
+        /// <summary>
+        /// Set while <see cref="SelectedItemsList"/> and the selection of the control are synchronized.
+        /// </summary>
+        bool isUpdatingSelection;
+        #endregion
 
-        void ComboBoxItemSelect_SelectionChanged(object? sender, SelectionChangedEventArgs e)
-        {
-            ArrayList list = new(SelectedItemsList);
-            // Add new items
-            if (e?.AddedItems is not null)
-                foreach (var item in e.AddedItems)
-                    if (!list.Contains(item))
-                        list.Add(item);
-            // Remove items
-            if (e?.RemovedItems is not null)
-                foreach (var item in e.RemovedItems)
-                    if (list.Contains(item))
-                        list.Remove(item);
-            // Update list
-            SelectedItemsList = list;
-        }
+        #region Bindings
+        public static readonly BindableProperty SelectedItemsListProperty =
+            BindableProperty.Create(nameof(SelectedItemsList),
+                typeof(IList),
+                typeof(MultiSelectComboBox),
+                null,
+                BindingMode.TwoWay,
+                null,
+                OnSelectedItemsListChanged,
+                defaultValueCreator: _ => new ArrayList());
+        #endregion
 
+        #region Properties
+        /// <summary>
+        /// Gets or sets the selected items. An empty list or <c>null</c> clears the selection.
+        /// </summary>
         public IList SelectedItemsList
         {
             get => (IList)GetValue(SelectedItemsListProperty);
             set => SetValue(SelectedItemsListProperty, value);
         }
+        #endregion
 
-        public static readonly BindableProperty SelectedItemsListProperty =
-            BindableProperty.Create(nameof(SelectedItemsList),
-                typeof(IList),
-                typeof(MultiSelectComboBox),
-                new ArrayList(),
-                BindingMode.Default,
-                null,
-                OnSelectionChanged);
-
-        static void OnSelectionChanged(BindableObject bindable, object oldValue, object newValue)
+        #region Constructor
+        public MultiSelectComboBox()
         {
-            //var comboBox = bindable as MultiSelectComboBox;
-            if (bindable is MultiSelectComboBox control && newValue is IList selectedItems)
+            SelectionChanged += OnControlSelectionChanged;
+        }
+        #endregion
+
+        #region Methods
+        void OnControlSelectionChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            if (isUpdatingSelection) return;
+            ArrayList list = [];
+            if (SelectionMode == ComboBoxSelectionMode.Multiple)
             {
-                control.SetValue(SelectedItemsListProperty, selectedItems);
+                if (SelectedItems is not null)
+                    list.AddRange(SelectedItems);
+            }
+            else if (SelectedItem is not null)
+            {
+                list.Add(SelectedItem);
+            }
+            isUpdatingSelection = true;
+            try
+            {
+                SelectedItemsList = list;
+            }
+            finally
+            {
+                isUpdatingSelection = false;
             }
         }
+
+        static void OnSelectedItemsListChanged(BindableObject bindable, object oldValue, object newValue)
+        {
+            if (bindable is MultiSelectComboBox control)
+                control.UpdateSelection(newValue as IList);
+        }
+
+        protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            base.OnPropertyChanged(propertyName);
+            // The list may be set before the mode, for example by the attribute order in XAML
+            if (propertyName == nameof(SelectionMode) && SelectedItemsList is { Count: > 0 } items)
+                UpdateSelection(items);
+        }
+
+        void UpdateSelection(IList? items)
+        {
+            if (isUpdatingSelection) return;
+            isUpdatingSelection = true;
+            try
+            {
+                if (SelectionMode == ComboBoxSelectionMode.Multiple)
+                    SelectionHelper.Select(SelectedItems, items);
+                else
+                    SelectedItem = items is { Count: > 0 } ? items[0] : null;
+            }
+            finally
+            {
+                isUpdatingSelection = false;
+            }
+        }
+        #endregion
     }
 }
