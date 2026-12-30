@@ -18,7 +18,7 @@
     <PackageReference Include="Microsoft.Maui.Controls" Version="[10.0.120,)" Condition="$([System.String]::Copy('$(TargetFramework)').StartsWith('net10.0'))" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="[11.0.20,)" Condition="$([System.String]::Copy('$(TargetFramework)').StartsWith('net11.0'))" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit" Version="5.1.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 
