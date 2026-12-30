@@ -5,7 +5,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     
     xmlns:converters="clr-namespace:AndreasReitberger.Shared.Core.Converters;assembly=SharedMauiCoreLibrary"
-    xmlns:shared="clr-namespace:AndreasReitberger.Shared;assembly=SharedMauiXamlStylesLibrary"
     xmlns:icons="clr-namespace:AndreasReitberger.Shared.Syncfusion.FontIcons"
     xmlns:iconsMaterialDesign="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
     
@@ -13,9 +12,9 @@
     xmlns:buttons="clr-namespace:Syncfusion.Maui.Buttons;assembly=Syncfusion.Maui.Buttons"
     >
     <ResourceDictionary.MergedDictionaries>
-        <shared:Colors />
-        <shared:Fonts />
-        <shared:FontSizes />
+        <ResourceDictionary Source="/Resources/Themes/SharedColors.xaml;assembly=SharedMauiXamlStylesLibrary" />
+        <ResourceDictionary Source="/Resources/Themes/SharedFonts.xaml;assembly=SharedMauiXamlStylesLibrary" />
+        <ResourceDictionary Source="/Resources/Themes/SharedFontSizes.xaml;assembly=SharedMauiXamlStylesLibrary" />
         <ResourceDictionary Source="/Resources/Themes/SharedFonts.xaml" />
     </ResourceDictionary.MergedDictionaries>
 

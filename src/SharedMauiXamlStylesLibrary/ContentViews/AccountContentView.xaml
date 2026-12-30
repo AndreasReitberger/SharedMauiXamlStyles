@@ -6,11 +6,10 @@
     x:Name="mainView"
     
     xmlns:conventViews="clr-namespace:AndreasReitberger.Shared.ContentViews"
-    xmlns:shared="clr-namespace:AndreasReitberger.Shared;assembly=SharedMauiXamlStylesLibrary"
     x:DataType="conventViews:AccountContentView"
     >
     <ContentView.Resources>
-        <shared:SharedConverters />
+        <ResourceDictionary Source="/Resources/Themes/SharedConverters.xaml" />
     </ContentView.Resources>
     
     <ContentView.ControlTemplate>
