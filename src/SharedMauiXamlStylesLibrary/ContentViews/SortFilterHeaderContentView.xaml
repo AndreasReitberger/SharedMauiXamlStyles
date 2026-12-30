@@ -76,7 +76,7 @@
                     BorderWidth="0"
                     >
                     <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource Style.Core.Button.Icon}">
+                        <Style TargetType="Button" BasedOn="{StaticResource Style.Core.Button.Icon.Default}">
                             <Setter Property="Background" Value="{StaticResource Red}" />
                             <Setter Property="VisualStateManager.VisualStateGroups">
                                 <VisualStateGroupList>
