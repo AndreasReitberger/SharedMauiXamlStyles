@@ -27,4 +27,8 @@
     <ProjectReference Include="..\SharedMauiXamlStylesLibrary.Syncfusion\SharedMauiXamlStylesLibrary.Syncfusion.csproj" />
     <ProjectReference Include="..\SharedMauiXamlStylesLibrary.Syncfusion.Toolkit\SharedMauiXamlStylesLibrary.Syncfusion.Toolkit.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\docs\style-keys.md" Link="style-keys.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

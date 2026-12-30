@@ -5,9 +5,6 @@
     x:Class="AndreasReitberger.Shared.Fonts"
     >
     <!-- Allows binding as StaticResource in the Main Project -->
-    <x:String x:Key="FontAwesome5Brands">FontAwesome5Brands</x:String>
-    <x:String x:Key="FontAwesome5Regular">FontAwesome5Regular</x:String>
-    <x:String x:Key="FontAwesome5Solid">FontAwesome5Solid</x:String>
     <x:String x:Key="MaterialDesignIcons">MaterialDesignIcons</x:String>
     <x:String x:Key="MontserratBold">MontserratBold</x:String>
     <x:String x:Key="MontserratMedium">MontserratMedium</x:String>
