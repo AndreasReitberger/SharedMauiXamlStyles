@@ -7,7 +7,7 @@ namespace AndreasReitberger.Shared.Syncfusion.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            return value is int online && online == 1 ? BadgeIcon.Available : BadgeIcon.Prohibit1;
+            return value is true or 1 ? BadgeIcon.Available : BadgeIcon.Prohibit1;
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

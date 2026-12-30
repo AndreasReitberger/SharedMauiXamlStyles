@@ -26,10 +26,14 @@ namespace AndreasReitberger.Shared.Controls
                 null, propertyChanged: OnTapped);
 
         public static readonly BindableProperty IsAnimatedProperty =
-            BindableProperty.Create(nameof(IsAnimated), typeof(bool), typeof(TapAnimationGrid), false, BindingMode.TwoWay,
-                null, propertyChanged: OnTapped);
+            BindableProperty.Create(nameof(IsAnimated), typeof(bool), typeof(TapAnimationGrid), false, BindingMode.TwoWay);
 
         ICommand? tappedCommand;
+
+        /// <summary>
+        /// The running highlight, <c>null</c> if the grid isn't highlighted.
+        /// </summary>
+        Trigger? highlight;
 
         #endregion
 
@@ -91,7 +95,7 @@ namespace AndreasReitberger.Shared.Controls
             {
                 Tapped = true;
             }
-            if (Command != null)
+            if (Command?.CanExecute(CommandParameter) == true)
             {
                 Command.Execute(CommandParameter);
             }
@@ -116,18 +120,24 @@ namespace AndreasReitberger.Shared.Controls
         /// </summary>
         static async void OnTapped(BindableObject bindable, object oldValue, object newValue)
         {
-
             TapAnimationGrid grid = (TapAnimationGrid)bindable;
-            if (grid.IsAnimated && Application.Current is not null)
+            if (grid.IsAnimated && grid.highlight is null && Application.Current is not null)
             {
                 Application.Current.Resources.TryGetValue($"{(Application.Current.RequestedTheme == AppTheme.Light ? "Gray100" : "Gray900")}", out var retVal);
                 if (retVal is Color color)
                 {
-                    grid.Background = new SolidColorBrush(color);
+                    // A trigger keeps the original background, even if it comes from a style or a binding.
+                    grid.highlight = new Trigger(typeof(TapAnimationGrid))
+                    {
+                        Property = IsAnimatedProperty,
+                        Value = true,
+                        Setters = { new Setter { Property = BackgroundProperty, Value = new SolidColorBrush(color) } }
+                    };
+                    grid.Triggers.Add(grid.highlight);
                     // To make the selected item color changes for 100 milliseconds.
                     await Task.Delay(100);
-                    Application.Current.Resources.TryGetValue("TaptemGridBackground", out var retValue);
-                    grid.Background = (Brush)retValue;
+                    grid.Triggers.Remove(grid.highlight);
+                    grid.highlight = null;
                 }
             }
         }
