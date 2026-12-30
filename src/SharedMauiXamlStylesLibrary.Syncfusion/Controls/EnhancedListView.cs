@@ -2,7 +2,6 @@
 using Syncfusion.Maui.DataSource;
 using Syncfusion.Maui.ListView;
 using System.Collections;
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 
 namespace AndreasReitberger.Shared.Syncfusion.Controls
@@ -15,12 +14,17 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
         /// Gets or sets the text value used to search.
         /// </summary>
         //SortDescriptor? defaultSortDescriptor;
+
+        /// <summary>
+        /// Set while <see cref="SelectedItemsList"/> and the selection of the list view are synchronized.
+        /// </summary>
+        bool isUpdatingSelection;
         #endregion
 
         #region Bindings
 
         public static readonly BindableProperty SelectedItemsListProperty =
-            BindableProperty.Create(nameof(SelectedItemsList), typeof(IList), typeof(EnhancedListView), new ArrayList(), BindingMode.TwoWay, null, OnSelectionChanged);
+            BindableProperty.Create(nameof(SelectedItemsList), typeof(IList), typeof(EnhancedListView), null, BindingMode.TwoWay, null, OnSelectionChanged, defaultValueCreator: _ => new ArrayList());
 
         /// <summary>
         /// Gets or sets the text value used to search.
@@ -28,11 +32,21 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
         public static readonly BindableProperty SearchTextProperty =
             BindableProperty.Create(nameof(SearchText), typeof(string), typeof(EnhancedListView), string.Empty, BindingMode.TwoWay, null, OnSearchTextChanged);
 
-        public static readonly BindableProperty FilterObjectProperty =
+        public static readonly BindableProperty FilterProperty =
             BindableProperty.Create(nameof(Filter), typeof(object), typeof(EnhancedListView), null, BindingMode.TwoWay, null, OnFilterChanged);
 
-        public static readonly BindableProperty IsFilterProperty =
+        /// <summary>
+        /// Same as <see cref="FilterProperty"/>, kept for compatibility.
+        /// </summary>
+        public static readonly BindableProperty FilterObjectProperty = FilterProperty;
+
+        public static readonly BindableProperty IsFilteredProperty =
             BindableProperty.Create(nameof(IsFiltered), typeof(bool), typeof(EnhancedListView), false, BindingMode.OneWay, null);
+
+        /// <summary>
+        /// Same as <see cref="IsFilteredProperty"/>, kept for compatibility.
+        /// </summary>
+        public static readonly BindableProperty IsFilterProperty = IsFilteredProperty;
 
         public static readonly BindableProperty DefaultSortDescriptorProperty =
             BindableProperty.Create(nameof(DefaultSortDescriptor), typeof(SortDescriptor), typeof(EnhancedListView), null, BindingMode.TwoWay, null, OnDefaultSortDescriptorChanged);
@@ -87,15 +101,19 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
             get { return (string)GetValue(SearchTextProperty); }
             set { SetValue(SearchTextProperty, value); }
         }
+        /// <summary>
+        /// Gets or sets the filter. A <see cref="Predicate{T}"/> or <see cref="Func{T, TResult}"/> is applied to the items,
+        /// for other objects override <see cref="ApplyFilter(object?)"/>.
+        /// </summary>
         public object? Filter
         {
-            get { return GetValue(FilterObjectProperty); }
-            set { SetValue(FilterObjectProperty, value); }
+            get { return GetValue(FilterProperty); }
+            set { SetValue(FilterProperty, value); }
         }
         public bool IsFiltered
         {
-            get { return (bool)GetValue(IsFilterProperty); }
-            set { SetValue(IsFilterProperty, value); }
+            get { return (bool)GetValue(IsFilteredProperty); }
+            set { SetValue(IsFilteredProperty, value); }
         }
         public SortDescriptor? DefaultSortDescriptor
         {
@@ -162,7 +180,8 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
         #region Method
         void ItemSelect_SelectionChanged(object? sender, ItemSelectionChangedEventArgs e)
         {
-            ArrayList list = new(SelectedItemsList);
+            if (isUpdatingSelection) return;
+            ArrayList list = SelectedItemsList is IList current ? new(current) : [];
             // Add new items
             if (e?.AddedItems is not null)
                 foreach (var item in e.AddedItems)
@@ -175,25 +194,49 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
                     if (list.Contains(item))
                         list.Remove(item);
             // Update list
-            SelectedItemsList = list;
+            isUpdatingSelection = true;
+            try
+            {
+                SelectedItemsList = list;
+            }
+            finally
+            {
+                isUpdatingSelection = false;
+            }
         }
 
         static void OnSelectionChanged(BindableObject bindable, object oldValue, object newValue)
         {
-            EnhancedListView? listView = bindable as EnhancedListView;
-            if (newValue is IList selectedItems)
+            if (bindable is EnhancedListView listView)
+                listView.UpdateSelectedItems(newValue as IList);
+        }
+
+        /// <summary>
+        /// Selects exactly the items of the given list.
+        /// </summary>
+        /// <param name="items">The items to select, <c>null</c> clears the selection</param>
+        void UpdateSelectedItems(IList? items)
+        {
+            if (isUpdatingSelection || SelectedItems is null) return;
+            isUpdatingSelection = true;
+            try
             {
-                listView?.SetValue(SelectedItemsListProperty, selectedItems);
-                if (selectedItems?.Count > 0 && listView?.SelectedItems?.Count == 0)
+                if (items is null || items.Count == 0)
                 {
-                    foreach (var item in selectedItems)
-                        listView.SelectedItems.Add(item);
-                    //args.AddedItems.Add(item);
-                    // Fire blank event
-                    ItemSelectionChangedEventArgs args = new();
-                    listView.ItemSelect_SelectionChanged(listView, args);
+                    if (SelectedItems.Count > 0)
+                        SelectedItems.Clear();
+                    return;
                 }
-                ;
+                foreach (object item in SelectedItems.ToList())
+                    if (!items.Contains(item))
+                        SelectedItems.Remove(item);
+                foreach (object item in items)
+                    if (!SelectedItems.Contains(item))
+                        SelectedItems.Add(item);
+            }
+            finally
+            {
+                isUpdatingSelection = false;
             }
         }
 
@@ -209,17 +252,8 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
             if (bindable is not EnhancedListView listView) return;
             try
             {
-                if (newValue != null && listView.DataSource != null)
-                {
-                    OnFilterChanged(bindable, oldValue, newValue);
-                }
-                else if (listView.DataSource != null)
-                {
-                    //listView.filter = null;
-                    listView.IsFiltered = false;
-                    listView.DataSource.Filter = new Predicate<object>(item => true);
-                    listView.DataSource.RefreshFilter();
-                }
+                listView.ApplyFilter(newValue);
+                listView.OnFilterChanged(new EnhancedListViewFilterChangedEventArgs());
                 if (listView.OnFilterChangedCommand?.CanExecute(listView.OnFilterChangedCommandParameter) is true)
                     listView.OnFilterChangedCommand?.Execute(listView.OnFilterChangedCommandParameter);
             }
@@ -227,6 +261,27 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
             {
                 Console.WriteLine($"Exception: {exc?.Message}");
             }
+        }
+
+        /// <summary>
+        /// Applies the filter to the data source.
+        /// </summary>
+        /// <param name="filter">The new filter, <c>null</c> shows all items</param>
+        protected virtual void ApplyFilter(object? filter)
+        {
+            if (DataSource is null) return;
+            Predicate<object>? predicate = filter switch
+            {
+                null => _ => true,
+                Predicate<object> p => p,
+                Func<object, bool> f => new Predicate<object>(f),
+                _ => null,
+            };
+            // Unknown filter objects are handled by derived controls
+            if (predicate is null) return;
+            IsFiltered = filter is not null;
+            DataSource.Filter = predicate;
+            DataSource.RefreshFilter();
         }
 
         static void OnSearchTextChanged(BindableObject bindable, object oldValue, object newValue)
@@ -289,20 +344,13 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
                     {
                         case nameof(ItemsSource):
                             // clear selection on source change
-                            listView.SelectedItemsList = new ArrayList(); ;
+                            listView.SelectedItemsList = new ArrayList();
                             if (listView.DataSource != null && DefaultSortDescriptor != null)
                             {
                                 listView.DataSource.SortDescriptors.Clear();
                                 listView.DataSource.SortDescriptors.Add(DefaultSortDescriptor);
                                 listView.DataSource.Refresh();
 
-                            }
-                            break;
-                        case nameof(SelectedItems):
-                            if (listView.SelectedItems != null)
-                            {
-                                listView.SelectedItems.CollectionChanged -= SelectedItems_CollectionChanged;
-                                listView.SelectedItems.CollectionChanged += SelectedItems_CollectionChanged;
                             }
                             break;
                         case nameof(DataSource):
@@ -312,26 +360,12 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
                                 listView.DataSource.SortDescriptors.Add(DefaultSortDescriptor);
                                 listView.DataSource.Refresh();
                             }
+                            if (listView.Filter is not null)
+                                listView.ApplyFilter(listView.Filter);
                             break;
                         default:
                             break;
                     }
-                }
-            }
-        }
-
-        void SelectedItems_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            if (sender is ObservableCollection<object> items)
-            {
-                if (SelectedItemsList.Count > items.Count)
-                {
-                    /*
-                    foreach(object item in this.SelectedItemsList)
-                    {
-                        this.SelectedItems.Add(item);
-                    }
-                    */
                 }
             }
         }
