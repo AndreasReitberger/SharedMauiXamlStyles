@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SharedMauiXamlStylesLibrary
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SharedMauiXamlStylesLibrary.Syncfusion.Toolkit", "SharedMauiXamlStylesLibrary.Syncfusion.Toolkit\SharedMauiXamlStylesLibrary.Syncfusion.Toolkit.csproj", "{1BF38404-438A-B178-EB6D-02B4BEB848C2}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SharedMauiXamlStylesLibrary.Test", "SharedMauiXamlStylesLibrary.Test\SharedMauiXamlStylesLibrary.Test.csproj", "{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +65,14 @@ Global
 		{1BF38404-438A-B178-EB6D-02B4BEB848C2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1BF38404-438A-B178-EB6D-02B4BEB848C2}.Release|x64.ActiveCfg = Release|x64
 		{1BF38404-438A-B178-EB6D-02B4BEB848C2}.Release|x64.Build.0 = Release|x64
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Debug|x64.Build.0 = Debug|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Release|x64.ActiveCfg = Release|Any CPU
+		{5D3C8E0B-6F0A-4B52-9C5E-2B7A1D4F9A61}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
