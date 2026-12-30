@@ -13,6 +13,8 @@
     </ResourceDictionary.MergedDictionaries>
 
     <Style x:Key="Style.Core.Editor.Default" TargetType="Editor">
+        <!-- Otherwise multiline text is cut off on some platforms -->
+        <Setter Property="AutoSize" Value="TextChanges" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
         <Setter Property="FontFamily" Value="{StaticResource MontserratRegular}"/>
         <Setter Property="FontSize" Value="{StaticResource DefaultTextSize}"/>
@@ -61,6 +63,8 @@
     </Style>
 
     <Style x:Key="Style.Core.BorderlessEditor.Default" TargetType="control:BorderlessEditor">
+        <!-- Otherwise multiline text is cut off on some platforms -->
+        <Setter Property="AutoSize" Value="TextChanges" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
         <Setter Property="FontFamily" Value="{StaticResource MontserratRegular}"/>
         <Setter Property="FontSize" Value="{StaticResource DefaultTextSize}"/>
