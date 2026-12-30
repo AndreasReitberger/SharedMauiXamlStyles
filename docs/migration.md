@@ -20,6 +20,11 @@ If a label shows icons of `IconFont.Maui.MaterialDesignIcons`, use the style tha
 The resources `FontAwesome5Brands`, `FontAwesome5Regular` and `FontAwesome5Solid` are gone. The fonts themselves are not part of
 the package since 1.3.5. If your app ships Font Awesome, use the alias you registered: `FontFamily="FontAwesome5Solid"`.
 
+### Editor
+
+The styles for `Editor` and `BorderlessEditor` set `AutoSize="TextChanges"`, so the control grows with its text.
+For a fixed size set `HeightRequest` or `AutoSize="Disabled"`.
+
 ### .NET 11
 
 The packages support .NET 10 and .NET 11. With .NET 11 the minimum Android version is 7.0 (API level 24).

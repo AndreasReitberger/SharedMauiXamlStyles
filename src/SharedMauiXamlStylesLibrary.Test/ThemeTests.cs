@@ -118,4 +118,16 @@ public class ThemeTests
         ];
         Assert.That(duplicates, Is.Empty);
     }
+
+    [TestCase("Style.Core.Editor.Default")]
+    [TestCase("Style.Core.Editor.Transparent")]
+    [TestCase("Style.Core.BorderlessEditor.Default")]
+    [TestCase("Style.Core.BorderlessEditor.Transparent")]
+    public void EditorsGrowWithTheText(string key)
+    {
+        Style style = TestThemes.Resources<Style>(TestThemes.UseAll().Resources).First(entry => entry.Key == key).Value;
+        Editor editor = (Editor)Activator.CreateInstance(style.TargetType)!;
+        editor.Style = style;
+        Assert.That(editor.AutoSize, Is.EqualTo(EditorAutoSizeOption.TextChanges));
+    }
 }
