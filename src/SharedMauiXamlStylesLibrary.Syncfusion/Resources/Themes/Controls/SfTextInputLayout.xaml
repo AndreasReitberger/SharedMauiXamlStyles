@@ -7,13 +7,12 @@
     xmlns:inputLayout="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
     xmlns:inputs="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
     xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
-    xmlns:shared="clr-namespace:AndreasReitberger.Shared;assembly=SharedMauiXamlStylesLibrary"
     xmlns:controls="clr-namespace:AndreasReitberger.Shared.Controls;assembly=SharedMauiXamlStylesLibrary"
     >
     <ResourceDictionary.MergedDictionaries>
-        <shared:Colors />
-        <shared:Fonts />
-        <shared:FontSizes />
+        <ResourceDictionary Source="/Resources/Themes/SharedColors.xaml;assembly=SharedMauiXamlStylesLibrary" />
+        <ResourceDictionary Source="/Resources/Themes/SharedFonts.xaml;assembly=SharedMauiXamlStylesLibrary" />
+        <ResourceDictionary Source="/Resources/Themes/SharedFontSizes.xaml;assembly=SharedMauiXamlStylesLibrary" />
         <ResourceDictionary Source="/Resources/Themes/SharedFonts.xaml" />
         <ResourceDictionary Source="/Resources/Themes/Controls/SfAutoComplete.xaml;assembly=SharedMauiXamlStylesLibrary.Syncfusion" />
         <ResourceDictionary Source="/Resources/Themes/Controls/SfComboBox.xaml;assembly=SharedMauiXamlStylesLibrary.Syncfusion" />
