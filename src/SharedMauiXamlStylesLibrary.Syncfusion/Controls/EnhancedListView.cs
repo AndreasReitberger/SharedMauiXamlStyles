@@ -217,22 +217,11 @@ namespace AndreasReitberger.Shared.Syncfusion.Controls
         /// <param name="items">The items to select, <c>null</c> clears the selection</param>
         void UpdateSelectedItems(IList? items)
         {
-            if (isUpdatingSelection || SelectedItems is null) return;
+            if (isUpdatingSelection) return;
             isUpdatingSelection = true;
             try
             {
-                if (items is null || items.Count == 0)
-                {
-                    if (SelectedItems.Count > 0)
-                        SelectedItems.Clear();
-                    return;
-                }
-                foreach (object item in SelectedItems.ToList())
-                    if (!items.Contains(item))
-                        SelectedItems.Remove(item);
-                foreach (object item in items)
-                    if (!SelectedItems.Contains(item))
-                        SelectedItems.Add(item);
+                SelectionHelper.Select(SelectedItems, items);
             }
             finally
             {
