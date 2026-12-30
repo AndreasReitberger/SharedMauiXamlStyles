@@ -61,7 +61,7 @@
                     Style="{StaticResource Style.Core.Button.Default}"
                     Background="Green"
                     >
-                    <!-- If you change the Background, also remember to also update the PointOver VisualState -->
+                    <!-- If you change the Background, also remember to also update the PointerOver VisualState -->
                     <VisualStateManager.VisualStateGroups>
                         <VisualStateGroupList>
                             <VisualStateGroup x:Name="CommonStates">

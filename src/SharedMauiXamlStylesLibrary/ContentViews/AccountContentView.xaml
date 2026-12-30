@@ -27,7 +27,7 @@
                     <Style TargetType="Grid" BasedOn="{StaticResource Style.Core.Grid.ShellTitleView}">
                         <Setter Property="VisualStateManager.VisualStateGroups">
                             <VisualStateGroupList>
-                                <VisualStateGroup Name="PointOver" />
+                                <VisualStateGroup Name="CommonStates" />
                             </VisualStateGroupList>
                         </Setter>
                     </Style>
