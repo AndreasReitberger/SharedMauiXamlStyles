@@ -1,9 +1,9 @@
 ﻿# Important
-This is an addon of our `SharedMauXamlStyles` library (https://github.com/AndreasReitberger/SharedMauiXamlStyles).
-In order to get this extension to work, make sure that also the core project above is installed on your app project.
+This is an addon of our `SharedMauiXamlStyles` library (https://github.com/AndreasReitberger/SharedMauiXamlStyles).
+The core package is installed with it.
 
 # Getting started
-Open the `MauiProgramm.cs` file and add `InitializeSharedMauiStyles()` and `InitializeSharedSyncfusionStyles()`
+Open the `MauiProgram.cs` file and add `InitializeSharedSyncfusionToolkitStyles()`. It also calls `InitializeSharedMauiStyles()`
 
 ```csharp
 public static MauiApp CreateMauiApp()
@@ -18,24 +18,25 @@ public static MauiApp CreateMauiApp()
             fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
         })
         // Initializes the library
-        .InitializeSharedMauiStyles()  // <== Add this line
-        .InitializeSharedSyncfusionStyles()  // <== Add this line
-        ;
+        .InitializeSharedSyncfusionToolkitStyles();  // <== Add this line
+
+    return builder.Build();
 }
 ```
 
 To add the Styles and Colors to your app theme, you can merge the `ResourceDictionary` at your App.xaml page.
 
 ```xaml
+xmlns:shared="clr-namespace:AndreasReitberger.Shared;assembly=SharedMauiXamlStylesLibrary"
+xmlns:toolkit="clr-namespace:AndreasReitberger.Shared.Syncfusion.Toolkit;assembly=SharedMauiXamlStylesLibrary.Syncfusion.Toolkit"
+
     <ResourceDictionary.MergedDictionaries>
+        <!-- Library -->
+        <shared:DefaultTheme />
+        <toolkit:DefaultTheme />
+
         <!-- your own stuff -->
         <ResourceDictionary Source="/Themes/DefaultColors.xaml" />
-
-        <!-- Library -->
-        <syncfusion:Fonts />
-        <syncfusion:Styles />
-        <syncfusion:Templates />
-        <shared:DefaultTheme/>
     </ResourceDictionary.MergedDictionaries>
 ```
 
@@ -43,34 +44,21 @@ For further instructions or issues, please visit the project page on github.
 https://github.com/AndreasReitberger/SharedMauiXamlStyles
 
 # Important update notice
-Since 1.0.9, we changed the location for the `FontIconKeys`.
-In order to use the library, you need to migrate to use the new `FontIconKeys` instead.
+Since 1.3.5 the icons come from the `IconFont.Maui.*` packages, the namespace `AndreasReitberger.Shared.FontIcons` is gone.
+Please follow the migration guide:
+https://github.com/AndreasReitberger/SharedMauiXamlStyles/blob/main/docs/migration.md
 
-Please follow the guide below.
+# Icons
+Every icon font has its own class and its own styles. The end of the style key says which font it uses.
 
-# Migration Guide
+* `.MaterialDesign` (Pictogrammers): {x:Static icons:MaterialDesignWebIcons.{IconName}}
+  xmlns:icons="clr-namespace:IconFont.Maui.MaterialDesignWebIcons;assembly=IconFont.Maui.MaterialDesignWebIcons"
+* `.MaterialDesignIcon` (Google): {x:Static google:MaterialDesignIconsOutlinedRegular.{IconName}}
+  xmlns:google="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
+* `.TablerIcon` (labels), `.TablerIcons` (buttons): {x:Static tabler:TablerIconsRegular.{IconName}}
+  xmlns:tabler="clr-namespace:IconFont.Maui.TablerIcons;assembly=IconFont.Maui.TablerIcons"
+* Syncfusion Toolkit: {x:Static toolkitIcons:MauiMaterialAssetsIcons.{IconName}} with FontFamily="MauiMaterialAssets"
+  xmlns:toolkitIcons="clr-namespace:AndreasReitberger.Shared.Syncfusion.Toolkit.FontIcons;assembly=SharedMauiXamlStylesLibrary.Syncfusion.Toolkit"
 
-https://github.com/AndreasReitberger/SharedMauiXamlStyles/wiki/Use-Icons-in-XAML-content#reference-icons
-
-# Icons reference
-
-In each XAML content, where you want to use the icons, please reference following namespace.
-
-```xaml
-xmlns:icons="clr-namespace:AndreasReitberger.Shared.Syncfusion.FontIcons;assembly=SharedMauiXamlStylesLibrary"
-```xaml
-
-If you already have used our style library, please replace all StaticResource as followd.
-
-```xaml
-<!-- Replace -->
-{StaticResource MaterialDesign_{IconName}}
-<!-- with -->
-{x:Static icons:MaterialDesignIcons.{IconName}}
-```
-
-# Available fonts
-
-* MaterialDesign: {x:Static icons:MaterialDesignIcons.{IconName}}
-* FluentIcon: {x:Static icons:FluentIcons.{IconName}}
-* Syncfusion: {x:Static icons:SyncfusionIcons.{IconName}}
+# Style keys
+https://github.com/AndreasReitberger/SharedMauiXamlStyles/blob/main/docs/style-keys.md

@@ -1,5 +1,5 @@
 ﻿# Getting started
-Open the `MauiProgramm.cs` file and add `InitializeSharedMauiStyles()`
+Open the `MauiProgram.cs` file and add `InitializeSharedMauiStyles()`
 
 ```csharp
 public static MauiApp CreateMauiApp()
@@ -15,13 +15,15 @@ public static MauiApp CreateMauiApp()
         })
         // Initializes the library
         .InitializeSharedMauiStyles();  // <== Add this line
+
+    return builder.Build();
 }
 ```
 
 To add the Styles and Colors to your app theme, you can merge the `ResourceDictionary` at your App.xaml page.
 
 ```xaml
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -35,55 +37,34 @@ To add the Styles and Colors to your app theme, you can merge the `ResourceDicti
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- your own stuff -->
+                <!-- Library -->
+                <shared:DefaultTheme />
+
+                <!-- your own stuff, the last dictionary wins -->
                 <ResourceDictionary Source="/Themes/DefaultColors.xaml" />
-        
-                <!-- Library componentes -->
-                <shared:Fonts />
-                <shared:Styles />
-                <shared:Templates />
-                <!-- or the whole theme -->
-                <shared:DefaultTheme/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
 ```
+
 For further instructions or issues, please visit the project page on github.
 https://github.com/AndreasReitberger/SharedMauiXamlStyles
 
 # Important update notice
-Since 1.1.0, we moved all Syncfusion related stuff into its own project and nuget package.
-Search for => "SharedMauiXamlStylesLibrary.Syncfusion"
+Since 1.3.5 the icons come from the `IconFont.Maui.*` packages, the namespace `AndreasReitberger.Shared.FontIcons` is gone.
+Please follow the migration guide:
+https://github.com/AndreasReitberger/SharedMauiXamlStyles/blob/main/docs/migration.md
 
-Since 1.0.9, we changed the location for the `FontIconKeys`.
-In order to use the library, you need to migrate to use the new `FontIconKeys` instead.
+# Icons
+Every icon font has its own class and its own styles. The end of the style key says which font it uses.
 
-Please follow the guide below.
+* `.MaterialDesign` (Pictogrammers): {x:Static icons:MaterialDesignWebIcons.{IconName}}
+  xmlns:icons="clr-namespace:IconFont.Maui.MaterialDesignWebIcons;assembly=IconFont.Maui.MaterialDesignWebIcons"
+* `.MaterialDesignIcon` (Google): {x:Static google:MaterialDesignIconsOutlinedRegular.{IconName}}
+  xmlns:google="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
+* `.TablerIcon` (labels), `.TablerIcons` (buttons): {x:Static tabler:TablerIconsRegular.{IconName}}
+  xmlns:tabler="clr-namespace:IconFont.Maui.TablerIcons;assembly=IconFont.Maui.TablerIcons"
 
-# Migration Guide
-
-https://github.com/AndreasReitberger/SharedMauiXamlStyles/wiki/Use-Icons-in-XAML-content#reference-icons
-
-# Icons reference
-
-In each XAML content, where you want to use the icons, please reference following namespace.
-
-```xaml
-xmlns:icons="clr-namespace:AndreasReitberger.Shared.FontIcons;assembly=SharedMauiXamlStylesLibrary"
-```xaml
-
-If you already have used our style library, please replace all StaticResource as followd.
-
-```xaml
-<!-- Replace -->
-{StaticResource MaterialDesign_{IconName}}
-<!-- with -->
-{x:Static icons:MaterialDesignIcons.{IconName}}
-```
-
-# Available fonts
-
-* MaterialDesign: {x:Static icons:MaterialDesignIcons.{IconName}}
-* FluentIcon: {x:Static icons:FluentIcons.{IconName}}
-* Syncfusion: {x:Static icons:SyncfusionIcons.{IconName}}
+# Style keys
+https://github.com/AndreasReitberger/SharedMauiXamlStyles/blob/main/docs/style-keys.md

@@ -59,8 +59,8 @@ namespace AndreasReitberger.Shared.Hosting
             {
                 if (element.Font.Family == "MaterialDesignIcons")
                 {
-                    const string FontAwesomeFamily = "ms-appx:///materialdesignicons-webfont.ttf#MaterialDesignIcons";
-                    handler.PlatformView.FontFamily = new Microsoft.UI.Xaml.Media.FontFamily(FontAwesomeFamily);
+                    const string IconFontFamily = "ms-appx:///materialdesignicons-webfont.ttf#MaterialDesignIcons";
+                    handler.PlatformView.FontFamily = new Microsoft.UI.Xaml.Media.FontFamily(IconFontFamily);
                 }
             });
 #endif

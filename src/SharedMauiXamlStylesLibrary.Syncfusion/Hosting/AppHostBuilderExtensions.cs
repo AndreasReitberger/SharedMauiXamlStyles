@@ -60,8 +60,8 @@ namespace AndreasReitberger.Shared.Syncfusion.Hosting
                 if (element.Font.Family == "UIFontIcons")
                 {
                     // "UIFontIcons.ttf", "UIFontIcons" 
-                    const string FontAwesomeFamily = "ms-appx:///UIFontIcons.ttf#UIFontIcons";
-                    handler.PlatformView.FontFamily = new Microsoft.UI.Xaml.Media.FontFamily(FontAwesomeFamily);
+                    const string IconFontFamily = "ms-appx:///UIFontIcons.ttf#UIFontIcons";
+                    handler.PlatformView.FontFamily = new Microsoft.UI.Xaml.Media.FontFamily(IconFontFamily);
                 }
             });
 #endif
