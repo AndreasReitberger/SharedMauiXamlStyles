@@ -90,7 +90,7 @@
                             <Setter Property="DropDownBackground" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray800}}" />
                         </VisualState.Setters>
                     </VisualState>
-                    <VisualState x:Name="PointOver">
+                    <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
                             <Setter Property="DropDownItemTextColor" Value="{Binding x:DataType='inputs:SfAutocomplete', Source={RelativeSource Self}, Path=TextColor}" />
@@ -174,7 +174,7 @@
                             <Setter Property="DropDownBackground" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray800}}" />
                         </VisualState.Setters>
                     </VisualState>
-                    <VisualState x:Name="PointOver">
+                    <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
                             <Setter Property="DropDownItemTextColor" Value="{Binding x:DataType='inputs:SfAutocomplete', Source={RelativeSource Self}, Path=TextColor}" />

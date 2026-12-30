@@ -63,7 +63,7 @@
                             <Setter Property="Background" Value="Transparent" />
                         </VisualState.Setters>
                     </VisualState>
-                    <VisualState x:Name="PointOver">
+                    <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
                             <Setter Property="Background" Value="Transparent" />
