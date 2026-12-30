@@ -33,7 +33,16 @@
                         Text="{Binding AuthButtonText}"
                         Style="{StaticResource Style.Core.Button.Default}"
                         Command="{Binding AuthButtonCommand}"
-                        />
+                        >
+                        <Button.ImageSource>
+                            <FontImageSource
+                                FontFamily="{Binding ButtonIconFontFamily}"
+                                Glyph="{Binding AuthButtonIconText}"
+                                Color="{Binding x:DataType='Button', Source={RelativeSource AncestorType={x:Type Button}, AncestorLevel=1}, Path=TextColor}"
+                                Size="{StaticResource DefaultIconSize}"
+                                />
+                        </Button.ImageSource>
+                    </Button>
                 </VerticalStackLayout>
             </Grid>
         </ControlTemplate>
