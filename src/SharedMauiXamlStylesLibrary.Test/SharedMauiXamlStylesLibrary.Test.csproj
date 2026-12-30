@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(LibraryTargetFrameworks)' != ''">$(LibraryTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>AndreasReitberger.Shared.Test</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <EnableDefaultMauiItems>false</EnableDefaultMauiItems>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="[10.0.120,)" Condition="$([System.String]::Copy('$(TargetFramework)').StartsWith('net10.0'))" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="[11.0.20,)" Condition="$([System.String]::Copy('$(TargetFramework)').StartsWith('net11.0'))" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SharedMauiXamlStylesLibrary\SharedMauiXamlStylesLibrary.csproj" />
+    <ProjectReference Include="..\SharedMauiXamlStylesLibrary.Syncfusion\SharedMauiXamlStylesLibrary.Syncfusion.csproj" />
+    <ProjectReference Include="..\SharedMauiXamlStylesLibrary.Syncfusion.Toolkit\SharedMauiXamlStylesLibrary.Syncfusion.Toolkit.csproj" />
+  </ItemGroup>
+</Project>

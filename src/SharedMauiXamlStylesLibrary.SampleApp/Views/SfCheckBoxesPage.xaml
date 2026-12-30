@@ -37,7 +37,7 @@
             <buttons:SfCheckBox
                 IsEnabled="{Binding Enabled}"
                 IsChecked="{Binding IsChecked}"
-                Style="{StaticResource Style.Core.SfCheckBox.Default}"
+                Style="{StaticResource Style.Syncfusion.SfCheckBox.Default}"
                 Text="This is a normal checkbox"
                 />
             <Label 
@@ -49,7 +49,7 @@
                 />
             <buttons:SfCheckBox
                 IsEnabled="{Binding Enabled}"
-                Style="{StaticResource Style.Core.SfCheckBox.Default}"
+                Style="{StaticResource Style.Syncfusion.SfCheckBox.Default}"
                 Text="This is a normal checkbox"
                 IsThreeState="True"
                 />
