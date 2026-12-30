@@ -38,7 +38,6 @@
         <Setter Property="ChipBackground" Value="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray100}}" />
         <Setter Property="ChipTextSize" Value="{StaticResource DefaultTextSize}" />
         <Setter Property="Background" Value="{StaticResource Transparent}" />
-        <Setter Property="SelectionIndicatorColor" Value="{StaticResource Pink}" />
         <Setter Property="ChipLayout">
             <Setter.Value>
                 <FlexLayout 

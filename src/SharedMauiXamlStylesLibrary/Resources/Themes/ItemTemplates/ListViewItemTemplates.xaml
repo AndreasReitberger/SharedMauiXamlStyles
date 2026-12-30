@@ -13,6 +13,7 @@
     xmlns:iconsMaterialDesign="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
     >
     <converters:UriToStringConverter x:Key="UriToStringConverter" />
+    <converters:StringToChangelogIconConverter x:Key="StringToChangelogIconConverter" />
 
     <DataTemplate x:Key="DataTemplate.Core.ProVersionFeature.Default" x:DataType="documentation:ProVersionFeature">
         <Grid
@@ -29,7 +30,7 @@
                 Margin="0"
                 >
                 <Label 
-                    Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                    Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                     Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Check}"
                     TextColor="{StaticResource White}"
                     />
@@ -60,7 +61,7 @@
                 VerticalTextAlignment="Center"
                 >
                 <Label.Style>
-                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesign}">
+                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}">
                         <Setter Property="Text" Value="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Warning}"/>
                         <Style.Triggers>
                             <!-- Info -->
@@ -159,7 +160,7 @@
                 Grid.Column="2"
                 >
                 <Label.Style>
-                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesign}">
+                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}">
                         <Setter Property="Text" Value="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Check}"/>
                         <Setter Property="TextColor" Value="{StaticResource Green}"/>
                         <Style.Triggers>
@@ -234,7 +235,7 @@
                 Grid.Column="2"
                 >
                 <Label.Style>
-                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesign}">
+                    <Style TargetType="Label" BasedOn="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}">
                         <Setter Property="Text" Value="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Check}"/>
                         <Setter Property="TextColor" Value="{StaticResource Green}"/>
                         <Style.Triggers>

@@ -55,7 +55,7 @@
         <Setter Property="FontFamily" Value="{x:Static icons:MaterialDesignIconsOutlinedRegular.FontFamily}" />
     </Style>
 
-    <Style x:Key="Style.Core.Label.Icon.MaterialDesignIcon.TextInputLayout" TargetType="Label" BasedOn="{StaticResource Style.Core.Label.IconSettings.MaterialDesign}">
+    <Style x:Key="Style.Core.Label.Icon.MaterialDesignIcon.TextInputLayout" TargetType="Label" BasedOn="{StaticResource Style.Core.Label.IconSettings.MaterialDesignIcon}">
         <Setter Property="HorizontalTextAlignment" Value="Start" />
         <Setter Property="Margin" Value="0" />
     </Style>

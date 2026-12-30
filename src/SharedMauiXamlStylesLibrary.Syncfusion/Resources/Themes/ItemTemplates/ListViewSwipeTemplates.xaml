@@ -81,7 +81,7 @@
 
     <DataTemplate x:Key="DataTemplate.Syncfusion.Swipe.Print3d">
         <Label
-            Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+            Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
             Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Glyph3DRotation}"
             TextColor="{StaticResource White}"
             VerticalTextAlignment="Center"
@@ -101,7 +101,7 @@
 
     <DataTemplate x:Key="DataTemplate.Syncfusion.Swipe.Print">
         <Label
-            Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+            Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
             Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Print}"
             TextColor="{StaticResource White}"
             VerticalTextAlignment="Center"
@@ -121,7 +121,7 @@
 
     <DataTemplate x:Key="DataTemplate.Syncfusion.Swipe.Execute">
         <Label
-            Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+            Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
             Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Terminal}"
             TextColor="{StaticResource White}"
             VerticalTextAlignment="Center"
@@ -141,7 +141,7 @@
 
     <DataTemplate x:Key="DataTemplate.Syncfusion.Swipe.Export">
         <Label
-            Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+            Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
             Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Publish}"
             TextColor="{StaticResource White}"
             VerticalTextAlignment="Center"
@@ -453,7 +453,7 @@
             ColumnDefinitions="*,*"
             >
             <Label
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Print}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
@@ -471,7 +471,7 @@
             </Label>
             <Label
                 Grid.Column="1"
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.OpenInFull}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
@@ -495,7 +495,7 @@
             ColumnDefinitions="*,*"
             >
             <Label
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Glyph3DRotation}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
@@ -513,7 +513,7 @@
             </Label>
             <Label
                 Grid.Column="1"
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.OpenInFull}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
@@ -537,7 +537,7 @@
             ColumnDefinitions="*,*"
             >
             <Label
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Terminal}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
@@ -555,7 +555,7 @@
             </Label>
             <Label
                 Grid.Column="1"
-                Style="{StaticResource Style.Core.Label.Icon.MaterialDesign}"
+                Style="{StaticResource Style.Core.Label.Icon.MaterialDesignIcon}"
                 Text="{x:Static iconsMaterialDesign:MaterialDesignIconsOutlinedRegular.Edit}"
                 TextColor="{StaticResource White}"
                 VerticalTextAlignment="Center"
